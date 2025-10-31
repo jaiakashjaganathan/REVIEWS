@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Show Reviews</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f7f7f7;
+      margin: 0;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 700px;
+      margin: auto;
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      margin-top: 0;
+      color: #333;
+    }
+
+    .show-select, .rating, .comment-box {
+      margin-bottom: 20px;
+    }
+
+    select, textarea {
+      padding: 8px;
+      font-size: 16px;
+      width: 100%;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    textarea {
+      height: 100px;
+      resize: vertical;
+    }
+
+    .submit-btn {
+      background: #3498db;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      font-size: 16px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .submit-btn:hover {
+      background: #2980b9;
+    }
+
+    .reviews {
+      margin-top: 30px;
+    }
+
+    .review-item {
+      background: #f1f1f1;
+      padding: 15px;
+      border-radius: 8px;
+      margin-bottom: 15px;
+    }
+
+    .review-item h4 {
+      margin: 0 0 5px;
+    }
+
+    .review-item p {
+      margin: 5px 0;
+    }
+
+    .rating-display {
+      font-weight: bold;
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Leave a Review</h2>
+
+    <div class="show-select">
+      <label for="show">Select a Show:</label>
+      <select id="show">
+        <option value="The Great Escape">The Great Escape</option>
+        <option value="Mystery Lane">Mystery Lane</option>
+        <option value="Comedy Nights">Comedy Nights</option>
+      </select>
+    </div>
+
+    <div class="rating">
+      <label for="rating">Rating:</label>
+      <select id="rating">
+        <option value="5">★★★★★</option>
+        <option value="4">★★★★</option>
+        <option value="3">★★★</option>
+        <option value="2">★★</option>
+        <option value="1">★</option>
+      </select>
+    </div>
+
+    <div class="comment-box">
+      <label for="comment">Your Review:</label>
+      <textarea id="comment" placeholder="Write your thoughts..."></textarea>
+    </div>
+
+    <button class="submit-btn" onclick="submitReview()">Submit Review</button>
+
+    <div class="reviews" id="reviews">
+      <h3>Recent Reviews</h3>
+      <!-- New reviews will appear here -->
+    </div>
+  </div>
+
+  <script>
+    function submitReview() {
+      const show = document.getElementById('show').value;
+      const rating = document.getElementById('rating').value;
+      const comment = document.getElementById('comment').value.trim();
+
+      if (!comment) {
+        alert("Please enter a review before submitting.");
+        return;
+      }
+
+      const reviewContainer = document.getElementById('reviews');
+
+      const reviewItem = document.createElement('div');
+      reviewItem.className = 'review-item';
+
+      reviewItem.innerHTML = `
+        <h4>${show}</h4>
+        <p class="rating-display">Rating: ${'★'.repeat(rating)}</p>
+        <p>${comment}</p>
+      `;
+
+      reviewContainer.appendChild(reviewItem);
+
+      // Clear form
+      document.getElementById('comment').value = '';
+      document.getElementById('rating').value = '5';
+    }
+  </script>
+</body>
+</html>
